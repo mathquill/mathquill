@@ -394,13 +394,14 @@
     padding: .2em;
     text-align: center;
 
-    .mq-from, big, .mq-to  {
+    // Stack this operator's bounds without changing operators inside them.
+    > .mq-from, > big, > .mq-to  {
       display: block;
     }
-    .mq-from, .mq-to  {
+    > .mq-from, > .mq-to  {
       font-size: 80%;
     }
-    .mq-from {
+    > .mq-from {
       float: right; /* take out of normal flow to manipulate baseline */
       width: 100%;
     }
