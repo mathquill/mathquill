@@ -50,6 +50,38 @@ suite('CSS', function () {
     );
   });
 
+  ['sum', 'prod', 'coprod'].forEach(function (operator) {
+    ['from', 'to'].forEach(function (bound) {
+      test(
+        operator + ' preserves inline integrals in the ' + bound + ' bound',
+        function () {
+          var mq = MQ.MathField($('<span></span>').appendTo('#mock')[0]);
+          var lower = bound === 'from' ? 'n=\\int_2^3xdx' : 'n=1';
+          var upper = bound === 'to' ? '\\int_1^2ydy' : '3';
+          mq.latex('\\' + operator + '_{' + lower + '}^{' + upper + '}');
+
+          var outer = $(mq.el()).find('.mq-large-operator');
+          var integralSign = outer
+            .children('.mq-' + bound)
+            .find('.mq-int > big')[0];
+
+          assert.equal(
+            window.getComputedStyle(integralSign).display,
+            'inline-block',
+            'The nested integral sign should remain beside its limits.'
+          );
+          ['.mq-from', 'big', '.mq-to'].forEach(function (selector) {
+            assert.equal(
+              window.getComputedStyle(outer.children(selector)[0]).display,
+              'block',
+              'The outer operator should keep its stacked limits.'
+            );
+          });
+        }
+      );
+    });
+  });
+
   test('test florin spacing', function () {
     var mq,
       mock = $('#mock');
